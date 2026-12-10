@@ -1,0 +1,343 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PackAudit report 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "tool",
+    "artifact",
+    "configuration",
+    "configuration_sha256",
+    "metadata",
+    "coverage",
+    "decision",
+    "events",
+    "issues",
+    "files",
+    "limitations",
+    "grammar_minor",
+    "semantic_sha256"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "tool": {
+      "type": "object",
+      "required": [
+        "name",
+        "version",
+        "ruleset",
+        "python",
+        "dependencies"
+      ]
+    },
+    "artifact": {
+      "type": "object",
+      "required": [
+        "filename",
+        "name",
+        "version",
+        "sha256",
+        "bytes",
+        "format"
+      ],
+      "properties": {
+        "filename": {
+          "type": "string"
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "bytes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "format": {
+          "enum": [
+            "wheel",
+            "sdist",
+            "unknown",
+            "datadog"
+          ]
+        }
+      }
+    },
+    "configuration": {
+      "type": "object"
+    },
+    "configuration_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "semantic_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "metadata": {
+      "type": "object",
+      "required": [
+        "local",
+        "features",
+        "provenance"
+      ],
+      "properties": {
+        "features": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "state",
+              "value",
+              "evidence",
+              "reason"
+            ],
+            "properties": {
+              "state": {
+                "enum": [
+                  "known",
+                  "unknown",
+                  "not_applicable"
+                ]
+              },
+              "value": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "evidence": {
+                "type": "array"
+              },
+              "reason": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "required": [
+        "eligible_python_files",
+        "analyzed_python_files",
+        "ratio",
+        "complete",
+        "enumeration_complete",
+        "unpacked_bytes"
+      ],
+      "properties": {
+        "ratio": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "enumeration_complete": {
+          "type": "boolean"
+        },
+        "eligible_python_files": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "analyzed_python_files": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "decision": {
+      "type": "object",
+      "required": [
+        "status",
+        "score",
+        "threshold",
+        "contours",
+        "groups",
+        "effective_weights",
+        "contributions",
+        "calibration"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "needs_review",
+            "no_findings_above_threshold",
+            "incomplete"
+          ]
+        },
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "threshold": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "rule_id",
+          "contour",
+          "group",
+          "path",
+          "line",
+          "scope",
+          "activation",
+          "certainty",
+          "message",
+          "api",
+          "trace"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "rule_id": {
+            "type": "string"
+          },
+          "contour": {
+            "enum": [
+              "ast",
+              "correlation"
+            ]
+          },
+          "group": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "scope": {
+            "type": "string"
+          },
+          "activation": {
+            "enum": [
+              "import",
+              "build",
+              "startup",
+              "unknown"
+            ]
+          },
+          "certainty": {
+            "enum": [
+              "confirmed",
+              "possible"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "api": {
+            "type": "string"
+          },
+          "trace": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "path",
+                "line",
+                "kind"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "code",
+          "path",
+          "line",
+          "message"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "parsed",
+          "complete",
+          "ast_nodes"
+        ]
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "grammar_minor": {
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 14
+    },
+    "telemetry": {
+      "type": "object"
+    }
+  }
+}

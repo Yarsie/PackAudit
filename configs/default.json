@@ -1,0 +1,68 @@
+{
+  "max_archive_bytes": 268435456,
+  "max_unpacked_bytes": 536870912,
+  "max_file_bytes": 33554432,
+  "max_members": 10000,
+  "max_ast_nodes": 100000,
+  "max_ast_depth": 150,
+  "max_events": 10000,
+  "max_steps": 300000,
+  "max_loop_iterations": 12,
+  "max_constant_bytes": 65536,
+  "max_decode_depth": 3,
+  "max_container_depth": 3,
+  "timeout_seconds": 180.0,
+  "memory_mb": 512,
+  "grammar_minor": 14,
+  "recent_days": 30,
+  "history_releases": 2,
+  "threshold": 4.0,
+  "score_model": "behavioral-v2",
+  "variant": "full",
+  "require_metadata": false,
+  "weights": {
+    "metadata": 0.15,
+    "ast": 0.25,
+    "correlation": 0.6
+  },
+  "group_weights": {
+    "metadata": {
+      "name_similarity": 1.0,
+      "short_history": 1.0,
+      "identity_mismatch": 1.0,
+      "suspicious_metadata": 1.0
+    },
+    "ast": {
+      "secret_access": 1.0,
+      "network": 1.0,
+      "execution": 1.0,
+      "indirection": 1.0,
+      "startup_network_exec": 1.0,
+      "hidden_background_process": 1.0,
+      "native_masquerade": 1.0,
+      "unsafe_deserialization": 1.0,
+      "credential_store_read": 1.0
+    },
+    "correlation": {
+      "secret_to_network": 1.0,
+      "decoded_to_exec": 1.0,
+      "network_to_exec": 1.0,
+      "system_to_network": 1.0,
+      "early_secret_to_network": 1.0,
+      "early_decoded_to_exec": 1.0,
+      "early_network_to_exec": 1.0,
+      "early_system_to_network": 1.0,
+      "file_to_network": 1.0,
+      "early_file_to_network": 1.0,
+      "socket_to_shell": 1.0,
+      "early_socket_to_shell": 1.0,
+      "file_to_exec": 1.0,
+      "early_file_to_exec": 1.0
+    }
+  },
+  "interprocedural": true,
+  "max_call_depth": 6,
+  "max_interprocedural_modules": 64,
+  "max_interprocedural_calls": 300,
+  "max_interprocedural_steps": 100000
+}
